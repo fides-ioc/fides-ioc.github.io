@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: browser title and search description. -->
+  <title>FIDES: Feedback-Informed Demonstration Selection for Inverse Optimal Control</title>
+  <meta name="description" content="FIDES: feedback-informed demonstration selection for closed-loop inverse optimal control, with CartPole simulations and Unitree Go2 experiments.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script src="static/js/index.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero">
+    <div class="container">
+      <!-- EDIT: paper title and author row. -->
+      <h1><span class="project-name">FIDES</span>Feedback-Informed Demonstration<br class="desktop-break"> Selection for Inverse Optimal Control</h1>
+      <p class="authors">Anonymous supplementary website for IEEE RA-L submission</p>
+      <nav class="publication-links" aria-label="Paper resources">
+        <a class="button" href="https://anonymous.4open.science/r/fides-ioc/" target="_blank" rel="noopener noreferrer">Anonymous Code <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#method">Method Animations</a>
+        <a class="button" href="#robot">Robot Experiments</a>
+        <a class="button" href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="abstract-title">
+      <div class="container text-container">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="abstract">
+          <p>Closed-loop inverse optimal control (IOC) can recover a feedback demonstrator's objective, dynamics, and constraints only as far as the demonstrations allow, and repeating a task need not reveal the parameters that explain it. We propose feedback-informed demonstration selection (FIDES) based on the closed-loop inverse residual. We separate its parameter sensitivity into nominal-trajectory and feedback-gain channels and prove that, locally, corrective feedback can reveal cost directions hidden from nominal motion. Bounded command perturbations are ranked, without execution, by the residual information their predicted responses add along the least-informed direction. Dynamics are identified from transitions before cost inference, and the same criterion selects task contexts that expose an unknown constraint boundary.</p>
+          <p>In CartPole simulations, the selected demonstrations recover the cost within 5% error in 17 of 30 settings, against at most 10 for passive, random, or maximum-deviation selection, and their learned policies follow the expert more closely under unseen disturbances. The selected contexts locate a boundary that the initial data bound only from one side. On a Unitree Go2 quadruped, the selected demonstration lowers the cost error relative to the initial data and passive repetition, with fixed or estimated dynamics, and selected, demonstrator-adjusted contexts reduce the virtual-boundary error from 88.5&nbsp;mm to under 3&nbsp;mm.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT: method descriptions, animation sources, and corresponding poster images. -->
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <h2 id="method-title">How does feedback-informed selection work?</h2>
+        <p class="section-intro"><a class="citation" href="#ref-closed-loop-ioc">Closed-loop IOC</a> fits the cost, dynamics, and constraints of a feedback demonstrator only as far as the demonstrations allow. Passive repetition repeats the nominal motion, yet a parameter change can leave that motion unchanged and still alter the feedback gain. Command queries perturb the demonstrator's commands and are ranked, without execution, by the residual information their predicted responses add along the least-informed direction. Task contexts are selected by the same criterion to expose an unknown constraint boundary.</p>
+        <p class="small-note method-hint" id="method-hint">Explore the method through LQR and CartPole examples.</p>
+        <div class="method-tabs" role="tablist" aria-label="Choose a method animation" aria-describedby="method-hint">
+          <button type="button" id="tab-passive" class="method-tab passive" role="tab" aria-controls="panel-passive" aria-selected="false" tabindex="-1">Passive repetition</button>
+          <button type="button" id="tab-queries" class="method-tab queries" role="tab" aria-controls="panel-queries" aria-selected="true">Command queries</button>
+          <button type="button" id="tab-contexts" class="method-tab contexts" role="tab" aria-controls="panel-contexts" aria-selected="false" tabindex="-1">Task contexts</button>
+        </div>
+        <div id="panel-passive" class="method-panel" role="tabpanel" aria-labelledby="tab-passive" tabindex="0" hidden>
+          <video controls muted loop playsinline preload="none" poster="static/images/passive_poster.png" width="1280" height="720" aria-label="Animation of passive repetition: two costs share one nominal motion, and the initial CartPole data leave a weak cost direction">
+            <source src="videos/passive.mp4" type="video/mp4">
+            <a href="videos/passive.mp4">Download the passive repetition animation.</a>
+          </video>
+        </div>
+        <div id="panel-queries" class="method-panel" role="tabpanel" aria-labelledby="tab-queries" tabindex="0">
+          <video controls muted loop playsinline preload="metadata" poster="static/images/queries_poster.png" width="1280" height="720" aria-label="Animation of command queries: a perturbation and its feedback correction, then the ranking of 24 CartPole pulses">
+            <source src="videos/queries.mp4" type="video/mp4">
+            <a href="videos/queries.mp4">Download the command query animation.</a>
+          </video>
+        </div>
+        <div id="panel-contexts" class="method-panel" role="tabpanel" aria-labelledby="tab-contexts" tabindex="0" hidden>
+          <video controls muted loop playsinline preload="none" poster="static/images/contexts_poster.png" width="1280" height="720" aria-label="Animation of task contexts in CartPole: candidate contexts planned under boundary hypotheses, the selected context, and the boundary estimate">
+            <source src="videos/contexts.mp4" type="video/mp4">
+            <a href="videos/contexts.mp4">Download the task context animation.</a>
+          </video>
+        </div>
+        <p class="small-note">The animations illustrate the method. The LQR example uses illustrative weights; CartPole motions are simulated with the paper's model, and all results are taken from the paper.</p>
+        <noscript><p>Download the animations: <a href="videos/passive.mp4">Passive repetition</a>, <a href="videos/queries.mp4">Command queries</a>, and <a href="videos/contexts.mp4">Task contexts</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- EDIT: measured results and plots. Click any plot to see the full image. -->
+    <section class="section section-soft" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <h2 id="results-title">Cost recovery in CartPole simulations</h2>
+        <p class="section-intro">Along the weakest nominal direction, the median feedback-gain channel grows to 1.4, 4.7, and 10.9 at 1.5, 5, and 11.5&nbsp;N, while the median nominal channel is 0.019. Each arm adds one demonstration to the same initial data: passive repetition, a random pulse, a ranking without the feedback-gain channel (FB-OFF), the largest predicted deviation (Max. dev.), or the selected query (Active). Over 30 settings, Active recovers the cost within 5% error in <strong>17 settings</strong>, against at most <strong>10</strong> for the other arms, and its learned policies follow the expert more closely under unseen disturbances. With unknown dynamics, dynamics-first recovery matches the known-dynamics reference, and Active data still give lower cost errors than Passive data in 26–28 of 30 paired settings.</p>
+        <details>
+          <summary>Q1: Feedback sensitivity off the nominal plan</summary>
+          <figure>
+            <a href="static/images/q1_feedback_sensitivity.png" aria-label="Open the feedback sensitivity results at full resolution">
+              <img src="static/images/q1_feedback_sensitivity.png" width="1886" height="1046" loading="lazy" decoding="async" alt="Sensitivity along the weakest nominal direction versus query amplitude. The nominal channel stays near 0.019, while the feedback-gain channel grows from zero to 1.4, 4.7, and 10.9 at 1.5, 5, and 11.5 N.">
+            </a>
+          </figure>
+        </details>
+        <details>
+          <summary>Q2: Cost recovery and learned policies</summary>
+          <figure>
+            <a href="static/images/q2_recovery_and_policies.png" aria-label="Open the cost recovery and rollout results at full resolution">
+              <img src="static/images/q2_recovery_and_policies.png" width="3050" height="1006" loading="lazy" decoding="async" alt="Left: cost error after one added demonstration for each arm, with 17 of 30 settings recovered by Active and at most 10 by the others. Right: median rollout error of the learned policies under unseen force disturbances, lowest for Active at every level.">
+            </a>
+          </figure>
+        </details>
+        <details>
+          <summary>Q3: Recovery with unknown dynamics</summary>
+          <figure>
+            <a href="static/images/q3_unknown_dynamics.png" aria-label="Open the unknown-dynamics results at full resolution">
+              <img src="static/images/q3_unknown_dynamics.png" width="3050" height="1275" loading="lazy" decoding="async" alt="Table of cost and dynamics errors for the known-dynamics reference, two joint estimators, and dynamics-first recovery, followed by cost errors with the cart mass fixed at wrong values.">
+            </a>
+          </figure>
+        </details>
+        <h3 class="result-heading">The same criterion locates an unknown boundary</h3>
+        <p class="section-intro">Within the full staged recovery, the selected contexts locate the boundary within 5&nbsp;mm in <strong>28 of 30</strong> settings, against 18 for random contexts and none for passive repetition, and recover the complete parameter set in 24 settings.</p>
+        <details>
+          <summary>Q4: Boundary and complete recovery</summary>
+          <figure>
+            <a href="static/images/q4_boundary.png" aria-label="Open the boundary results at full resolution">
+              <img src="static/images/q4_boundary.png" width="3050" height="816" loading="lazy" decoding="async" alt="Table of boundary recovery within 5 mm, complete recovery, and final cost error for passive repetition, random contexts, and residual-guided contexts.">
+            </a>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <!-- EDIT: robot recording, task description, and measured results. -->
+    <section class="section" id="robot" aria-labelledby="robot-title">
+      <div class="container">
+        <h2 id="robot-title">Real-world experiments on a Unitree Go2</h2>
+        <p class="section-intro">A DDP demonstrator drives a Unitree Go2 with forward-speed and yaw-rate commands. Command queries are equal-effort pulses on these commands. The selected query, a yaw-rate pulse in every setting, gives the lowest cost error relative to the initial data and passive repetition, with fixed or estimated dynamics. The selected, demonstrator-adjusted contexts reduce the virtual-boundary error from 88.5&nbsp;mm to under 3&nbsp;mm. In the boundary experiment with fixed command weights, the selected context is executed with its goal moved 30&nbsp;mm inward by the demonstrator, and the final boundary estimate lies 2.27&nbsp;mm inside the programmed boundary.</p>
+        <figure class="robot-figure">
+          <video controls muted loop playsinline preload="none" poster="static/images/go2_overhead.jpg" width="1128" height="768" aria-label="Unitree Go2 robot demo: the robot's path, candidate queries, and the selected query">
+            <source src="videos/go2_replay.mp4" type="video/mp4">
+            <a href="videos/go2_replay.mp4">Download the robot replay.</a>
+          </video>
+        </figure>
+        <details open>
+          <summary>Cost recovery and the boundary experiment</summary>
+          <figure>
+            <a href="static/images/go2_results.png" aria-label="Open the Go2 results at full resolution">
+              <img src="static/images/go2_results.png" width="2641" height="3086" loading="lazy" decoding="async" alt="Top: Go2 cost errors for the initial data, passive repetition, and the selected query in four settings, and for joint and dynamics-first recovery. Bottom: distance to the programmed boundary for the candidate plans, the initial and selected demonstrations, and the initial and final boundary estimates.">
+            </a>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <!-- EDIT: references reproduced from the manuscript bibliography. -->
+    <section class="section section-soft" id="references" aria-labelledby="references-title">
+      <div class="container text-container">
+        <h2 id="references-title">References</h2>
+        <ol class="references">
+          <li id="ref-closed-loop-ioc" tabindex="-1">
+            <strong>Closed-loop IOC.</strong> K. Cao, X. Xu, W. Jin, K. H. Johansson and L. Xie,
+            “A Differential Dynamic Programming Framework for Inverse Reinforcement Learning,”
+            <em>IEEE Transactions on Robotics</em>, 41, 6267–6286, 2025.
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container text-container">
+      <p>FIDES</p>
+      <p>Anonymous supplementary website for IEEE RA-L submission</p>
+    </div>
+  </footer>
+</body>
+</html>
